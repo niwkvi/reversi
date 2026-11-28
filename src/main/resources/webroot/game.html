@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game · Reversi</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main class="game">
+  <div class="top">
+    <a class="back" href="/play.html">← Leave game</a>
+    <span class="muted" id="mode"></span>
+  </div>
+  <div class="players">
+    <div class="player" id="dark"><span class="dot"></span><span class="name"></span><span class="score">0</span></div>
+    <div class="player" id="light"><span class="dot"></span><span class="name"></span><span class="score">0</span></div>
+  </div>
+  <div class="board" id="board">
+    <div class="result" id="result" hidden>
+      <p class="result-title" id="result_title"></p>
+      <p class="result-score" id="result_score"></p>
+      <div class="row result-actions">
+        <button class="btn" id="again">Play again</button>
+        <a class="btn secondary" href="/play.html">Menu</a>
+      </div>
+    </div>
+  </div>
+  <p id="status"></p>
+  <div class="invite" id="invite" hidden>
+    <label for="invite_link">Send this link to your friend</label>
+    <div class="row">
+      <input id="invite_link" readonly onfocus="this.select()">
+      <button class="btn secondary copy" id="copy">Copy</button>
+    </div>
+  </div>
+</main>
+<script src="/js/rules.js"></script>
+<script src="/js/bot.js"></script>
+<script src="/js/net.js"></script>
+<script src="/js/game.js"></script>
+</body>
+</html>
