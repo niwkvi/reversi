@@ -1,3 +1,4 @@
+/* global Rules, Bot, joinRoom */
 // Game page. Modes:
 //   /game.html?bot=easy|medium|hard     — you (dark) against the computer
 //   /game.html?room=new                 — create an online game, you play dark
@@ -9,11 +10,11 @@ const them = Rules.other(me);
 const CELL = 50;
 
 let game = Rules.newGame();
-let room = null;        // online only
+let room = null; // online only
 let net = null;
-let here = false;       // the friend has connected
-let greeted = false;    // we have answered the friend's hello
-let offline = false;    // connection lost
+let here = false; // the friend has connected
+let greeted = false; // we have answered the friend's hello
+let offline = false; // connection lost
 let botTimer = null;
 
 if (!level) {
@@ -35,7 +36,8 @@ for (let i = 1; i < 8; i++) {
   shape("line", { x1: i * CELL, y1: 0, x2: i * CELL, y2: 8 * CELL });
 }
 const center = (cell, axis) => ((axis ? Math.floor(cell / 8) : cell % 8) + 0.5) * CELL;
-const discs = [], hints = [];
+const discs = [],
+  hints = [];
 for (let cell = 0; cell < 64; cell++) {
   hints.push(shape("circle", { cx: center(cell, 0), cy: center(cell, 1), r: 6, class: "hint" }));
   discs.push(shape("circle", { cx: center(cell, 0), cy: center(cell, 1), r: 20, class: "disc" }));
@@ -44,8 +46,8 @@ document.getElementById("board").prepend(svg);
 
 svg.addEventListener("click", (event) => {
   const rect = svg.getBoundingClientRect();
-  const x = Math.floor((event.clientX - rect.left) / rect.width * 8);
-  const y = Math.floor((event.clientY - rect.top) / rect.height * 8);
+  const x = Math.floor(((event.clientX - rect.left) / rect.width) * 8);
+  const y = Math.floor(((event.clientY - rect.top) / rect.height) * 8);
   if (x >= 0 && x < 8 && y >= 0 && y < 8) myMove(y * 8 + x);
 });
 
@@ -77,12 +79,18 @@ function botMove() {
 if (room) {
   net = joinRoom(room, {
     onOpen: () => net.publish({ from: me, type: "hello" }),
-    onClose: () => { offline = true; render(); },
+    onClose: () => {
+      offline = true;
+      render();
+    },
     onMessage: (msg) => {
       if (msg.from !== them) return; // our own echo, or a third tab with the same side
       here = true;
       if (msg.type === "hello") {
-        if (!greeted) { greeted = true; net.publish({ from: me, type: "hello" }); }
+        if (!greeted) {
+          greeted = true;
+          net.publish({ from: me, type: "hello" });
+        }
         if (game.history.length) net.publish({ from: me, type: "history", history: game.history });
       } else if (msg.type === "history") {
         // the friend reloaded or we missed moves: take the longer game if it continues ours
@@ -122,7 +130,10 @@ function render() {
     const disc = discs[cell];
     disc.setAttribute("class", "disc " + ["empty", "dark", "light"][color] + (cell === game.last ? " last" : ""));
     // flips ripple outwards from the new disc
-    const dist = Math.max(Math.abs(cell % 8 - game.last % 8), Math.abs(Math.floor(cell / 8) - Math.floor(game.last / 8)));
+    const dist = Math.max(
+      Math.abs((cell % 8) - (game.last % 8)),
+      Math.abs(Math.floor(cell / 8) - Math.floor(game.last / 8)),
+    );
     disc.style.transitionDelay = flipped.has(cell) ? `${(dist - 1) * 70}ms` : "0ms";
     hints[cell].classList.toggle("show", legal.includes(cell));
   }
@@ -141,7 +152,8 @@ function render() {
 }
 
 function showResult() {
-  const mine = Rules.count(game.board, me), theirs = Rules.count(game.board, them);
+  const mine = Rules.count(game.board, me),
+    theirs = Rules.count(game.board, them);
   $("result_title").textContent = mine > theirs ? "You win" : mine < theirs ? "You lose" : "Draw";
   $("result_score").textContent = `${mine} : ${theirs}`;
   $("result").classList.toggle("win", mine > theirs);
@@ -153,7 +165,9 @@ $("mode").textContent = level ? level[0].toUpperCase() + level.slice(1) : `Room 
 if (room) {
   $("invite_link").value = `${location.origin}/game.html?room=${room}&side=light`;
   $("copy").addEventListener("click", () => {
-    navigator.clipboard.writeText($("invite_link").value).then(() => { $("copy").textContent = "Copied"; });
+    navigator.clipboard.writeText($("invite_link").value).then(() => {
+      $("copy").textContent = "Copied";
+    });
   });
 }
 $("again").addEventListener("click", () => location.reload());

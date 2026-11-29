@@ -19,6 +19,16 @@ Originally a university final project, later redesigned and extended.
 
 Open [localhost:8888](http://localhost:8888/).
 
+## Lint
+
+ktlint for Kotlin, ESLint and Prettier for JavaScript, CSS and HTML:
+
+```sh
+uvx pre-commit run --all-files
+```
+
+ktlint runs through Maven, so Java 17 has to be on the `PATH`. It also runs in `./mvnw verify`.
+
 ## Authors
 
 - Yusuf Abrorov — original development

@@ -1,9 +1,12 @@
+/* global Rules */
+/* exported Bot */
 // Computer opponent built on Rules.
 //   easy   — random legal move
 //   medium — best square by a classic position table
 //   hard   — 4-ply negamax search with alpha-beta pruning, position + mobility evaluation
 const Bot = (() => {
   // corners are gold, the squares next to them are traps
+  // prettier-ignore
   const WEIGHTS = [
     100, -20, 10,  5,  5, 10, -20, 100,
     -20, -50, -2, -2, -2, -2, -50, -20,
@@ -49,11 +52,14 @@ const Bot = (() => {
 
   // highest score wins, ties are broken at random so the bot doesn't repeat itself
   function best(options, score) {
-    let top = -Infinity, picks = [];
+    let top = -Infinity,
+      picks = [];
     for (const cell of options) {
       const s = score(cell);
-      if (s > top) { top = s; picks = [cell]; }
-      else if (s === top) picks.push(cell);
+      if (s > top) {
+        top = s;
+        picks = [cell];
+      } else if (s === top) picks.push(cell);
     }
     return picks[Math.floor(Math.random() * picks.length)];
   }
@@ -64,8 +70,10 @@ const Bot = (() => {
     if (!options.length) return null;
     if (level === "easy") return options[Math.floor(Math.random() * options.length)];
     if (level === "medium") return best(options, (c) => WEIGHTS[c] + Rules.flips(board, c, color).length);
-    return best(options, (c) =>
-      -negamax(Rules.place(board, c, color), Rules.other(color), DEPTH - 1, -Infinity, Infinity));
+    return best(
+      options,
+      (c) => -negamax(Rules.place(board, c, color), Rules.other(color), DEPTH - 1, -Infinity, Infinity),
+    );
   }
 
   return { LEVELS, choose };

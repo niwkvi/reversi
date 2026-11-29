@@ -1,12 +1,24 @@
+/* exported Rules */
 // Reversi rules. The single source of truth for the game, the bot and online play.
 // A board is 64 cells: 0 empty, 1 dark, 2 light. Dark moves first.
 // Opening: the first four discs are placed on the four centre squares, one per turn.
 // After that every move must flip at least one disc. A player with no move passes;
 // the game ends when neither player can move.
 const Rules = (() => {
-  const EMPTY = 0, DARK = 1, LIGHT = 2;
+  const EMPTY = 0,
+    DARK = 1,
+    LIGHT = 2;
   const CENTER = [27, 28, 35, 36];
-  const DIRS = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
+  const DIRS = [
+    [-1, -1],
+    [0, -1],
+    [1, -1],
+    [-1, 0],
+    [1, 0],
+    [-1, 1],
+    [0, 1],
+    [1, 1],
+  ];
 
   const other = (color) => 3 - color;
   const count = (board, color) => board.filter((c) => c === color).length;
@@ -18,10 +30,12 @@ const Rules = (() => {
     const out = [];
     for (const [dx, dy] of DIRS) {
       const line = [];
-      let x = cell % 8 + dx, y = Math.floor(cell / 8) + dy;
+      let x = (cell % 8) + dx,
+        y = Math.floor(cell / 8) + dy;
       while (inside(x, y) && board[y * 8 + x] === other(color)) {
         line.push(y * 8 + x);
-        x += dx; y += dy;
+        x += dx;
+        y += dy;
       }
       if (line.length && inside(x, y) && board[y * 8 + x] === color) out.push(...line);
     }

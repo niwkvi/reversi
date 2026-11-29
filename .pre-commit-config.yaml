@@ -1,0 +1,37 @@
+# Run all checks: uvx pre-commit run --all-files (ktlint needs Java, see README)
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        language: node
+        additional_dependencies: [prettier@3.10.1]
+        entry: prettier --write --ignore-unknown
+        types_or: [javascript, css, html]
+
+      - id: eslint
+        name: eslint
+        language: node
+        additional_dependencies: [eslint@10.16.0]
+        entry: eslint --max-warnings 0
+        types: [javascript]
+        exclude: ^eslint\.config\.mjs$
+
+      - id: ktlint
+        name: ktlint
+        language: system
+        entry: ./mvnw -q -B ktlint:check
+        files: \.kts?$
+        pass_filenames: false

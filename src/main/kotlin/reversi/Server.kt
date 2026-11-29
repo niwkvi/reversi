@@ -19,7 +19,10 @@ class Server(private val port: Int = System.getenv("PORT")?.toIntOrNull() ?: 888
     val router = Router.router(vertx)
 
     // always revalidate, so a browser never runs stale js after an update
-    router.route().handler { it.response().putHeader("Cache-Control", "no-cache"); it.next() }
+    router.route().handler {
+      it.response().putHeader("Cache-Control", "no-cache")
+      it.next()
+    }
 
     val bridge = SockJSBridgeOptions()
       .addInboundPermitted(PermittedOptions().setAddressRegex(ROOM_ADDRESS))
@@ -37,7 +40,6 @@ class Server(private val port: Int = System.getenv("PORT")?.toIntOrNull() ?: 888
       }
       .onFailure(startPromise::fail)
   }
-
 }
 
 fun main() {

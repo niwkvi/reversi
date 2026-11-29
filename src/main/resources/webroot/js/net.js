@@ -1,3 +1,4 @@
+/* exported joinRoom */
 // Online room over the Vert.x event bus bridge (plain WebSocket, no SockJS needed).
 // Everyone in a room receives every message published to it, including their own.
 function joinRoom(room, { onOpen, onMessage, onClose }) {
